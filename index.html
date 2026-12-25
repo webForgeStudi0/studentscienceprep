@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Class 10 Tamil Nadu Samacheer Kalvi Science — one-mark exam preparation. Chapter-wise practice and full syllabus tests with MCQs, fill in the blanks, true or false, match the following and assertion-reasoning." />
+<meta name="theme-color" content="#4f46e5" />
+<title>SciPrep 10 · TN Samacheer Science One-Mark Exam Prep</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+<!-- ============ BACKGROUND DECORATION ============ -->
+<div class="bg-decor" aria-hidden="true">
+  <span class="orb orb-1"></span>
+  <span class="orb orb-2"></span>
+  <span class="orb orb-3"></span>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="container header-inner">
+    <button class="brand" data-nav="home" aria-label="Go to home">
+      <span class="brand-mark">10</span>
+      <span class="brand-text">
+        <strong>SciPrep</strong>
+        <small>TN Samacheer · Science</small>
+      </span>
+    </button>
+
+    <div class="header-actions">
+      <span class="header-pill">English Medium</span>
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">
+        <span id="themeIcon">🌙</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ============================================================
+       SCREEN 1 · HOME
+       ============================================================ -->
+  <section class="screen is-active" id="screen-home">
+
+    <!-- HERO -->
+    <div class="hero">
+      <span class="pill">Class 10 · Tamil Nadu State Board</span>
+      <h1>One-Mark Mastery<br /><span class="grad-text">Straight from the Textbook.</span></h1>
+      <p class="hero-sub">
+        Practise every book-back one-mark question — multiple choice, fill in the blanks,
+        true or false, match the following and assertion-reasoning — chapter by chapter,
+        then test yourself on the full syllabus.
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat"><strong>23</strong><span>Chapters</span></div>
+        <div class="stat"><strong>5</strong><span>Question Types</span></div>
+        <div class="stat"><strong>100%</strong><span>Book-back</span></div>
+      </div>
+
+      <div class="bank-note" id="bankNote" hidden>
+        <strong>Question bank is empty.</strong>
+        Verified book-back questions will appear here once they are added to
+        <code>QUESTION_BANK</code> in <code>script.js</code>.
+      </div>
+    </div>
+
+    <!-- MODE CARDS -->
+    <div class="mode-grid">
+      <article class="mode-card">
+        <div class="mode-icon">📘</div>
+        <h3>Chapter-wise Practice</h3>
+        <p>Pick any chapter below and answer its one-mark questions at your own pace.</p>
+        <span class="mode-cta">Scroll down to chapters ↓</span>
+      </article>
+
+      <article class="mode-card accent">
+        <div class="mode-icon">🎯</div>
+        <h3>Full Syllabus Test</h3>
+        <p>All 23 chapters mixed together — a real exam-style one-mark test.</p>
+        <div class="mode-actions">
+          <label class="select-wrap">
+            <span>Questions</span>
+            <select id="testCount">
+              <option value="25">25</option>
+              <option value="50">50</option>
+              <option value="all" selected>All</option>
+            </select>
+          </label>
+          <button class="btn btn-primary" id="startFullTest">Start Test</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- CHAPTERS -->
+    <div class="chapters-section">
+      <div class="section-head">
+        <div>
+          <h2>Choose a Chapter</h2>
+          <p class="section-sub">All 23 chapters of the Samacheer Kalvi Science textbook.</p>
+        </div>
+        <div class="filters" id="subjectFilters"></div>
+      </div>
+
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="search" id="chapterSearch" placeholder="Search a chapter…" aria-label="Search chapters" />
+      </div>
+
+      <div class="chapter-grid" id="chapterGrid"></div>
+      <p class="empty-note" id="emptyNote" hidden>No chapters match your search.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCREEN 2 · CHAPTER DASHBOARD (NEW — Chapter 1 etc.)
+       ============================================================ -->
+  <section class="screen" id="screen-chapter-dashboard">
+    <div class="dash-head">
+      <button class="btn btn-ghost" id="dashBackBtn">← Home</button>
+      <span class="pill" id="dashChapterPill">Chapter 1 · Physics</span>
+    </div>
+
+    <h1 class="dash-title" id="dashTitle">Laws of Motion</h1>
+    <p class="dash-sub">Choose a section to practise one-mark questions — one question at a time.</p>
+
+    <div class="dash-progress">
+      <div class="dash-progress-info">
+        <span>Chapter progress</span>
+        <strong id="dashProgressText">0 / 4 sections</strong>
+      </div>
+      <div class="progress"><div class="progress-bar" id="dashProgressBar"></div></div>
+    </div>
+
+    <div class="dash-grid" id="dashGrid"></div>
+
+    <div class="dash-total">
+      <div class="dash-totals-grid" id="dashTotals"></div>
+      <button class="btn btn-primary" id="startChapterTest">Start Full Chapter Test</button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCREEN 3 · QUIZ
+       ============================================================ -->
+  <section class="screen" id="screen-quiz">
+
+    <div class="quiz-head">
+      <button class="btn btn-ghost" id="quitBtn">← Exit</button>
+      <div class="quiz-title" id="quizTitle">Chapter</div>
+      <div class="quiz-count" id="quizCount">1 / 10</div>
+    </div>
+
+    <div class="progress" role="progressbar" aria-label="Quiz progress">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="q-palette" id="qPalette"></div>
+
+    <div class="question-area" id="questionArea"></div>
+
+    <div class="quiz-footer">
+      <button class="btn btn-ghost" id="prevBtn">Previous</button>
+      <button class="btn btn-primary" id="nextBtn">Next</button>
+      <button class="btn btn-success" id="submitBtn">Submit</button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCREEN 4 · RESULT
+       ============================================================ -->
+  <section class="screen" id="screen-result">
+
+    <div class="result-card">
+      <div class="score-ring" id="scoreRing">
+        <div class="score-ring-inner">
+          <strong id="scoreValue">0</strong>
+          <span>out of <em id="scoreTotal">0</em></span>
+        </div>
+      </div>
+
+      <h2 id="resultTitle">Well done!</h2>
+      <p class="result-sub" id="resultSub"></p>
+
+      <div class="result-stats">
+        <div class="rs rs-correct"><strong id="statCorrect">0</strong><span>Correct</span></div>
+        <div class="rs rs-wrong"><strong id="statWrong">0</strong><span>Wrong</span></div>
+        <div class="rs rs-skip"><strong id="statSkipped">0</strong><span>Skipped</span></div>
+        <div class="rs rs-percent"><strong id="statPercent">0%</strong><span>Score</span></div>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn btn-primary" id="retryBtn">Retry</button>
+        <button class="btn btn-ghost" id="homeBtn">Back to Home</button>
+      </div>
+    </div>
+
+    <div class="review">
+      <h3>Answer Review</h3>
+      <div id="reviewList"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <p>SciPrep 10 · Tamil Nadu Samacheer Kalvi · Class 10 Science</p>
+    <p class="footer-small">Questions are sourced from the prescribed textbook book-back exercises.</p>
+  </div>
+</footer>
+
+<!-- ============ CONFIRM MODAL ============ -->
+<div class="modal-backdrop" id="modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <h3 id="modalTitle">Are you sure?</h3>
+    <p id="modalText"></p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="modalCancel">Cancel</button>
+      <button class="btn btn-primary" id="modalOk">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
